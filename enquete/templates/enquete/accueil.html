@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ÉduCollect | Excellence Éducative CI</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144@&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --ci-orange: #FF8200;
+            --ci-green: #009E60;
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --glass: rgba(255, 255, 255, 0.8);
+            --border: rgba(255, 255, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            /* Subtil fond dynamique */
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(255, 130, 0, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(0, 158, 96, 0.05) 0px, transparent 50%);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* Barre de prestige Côte d'Ivoire */
+        .national-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            display: flex;
+            z-index: 2000;
+        }
+        .national-bar div { flex: 1; }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header UX - Focus sur la clarté */
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge-gov {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 6px 16px;
+            border-radius: 100px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .flag-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, var(--ci-orange) 33%, #fff 33%, #fff 66%, var(--ci-green) 66%);
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
+        }
+
+        .badge-gov span {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sub {
+            font-size: 1.15rem;
+            color: #475569;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Grid & Cards - Focus sur l'affordance */
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            perspective: 1000px;
+        }
+
+        .profile-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 3rem 2rem;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            background: white;
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.1);
+        }
+
+        .profile-card.selected {
+            outline: 3px solid var(--accent);
+            outline-offset: -3px;
+            background: white;
+        }
+
+        /* Icon UX */
+        .icon-box {
+            width: 90px;
+            height: 90px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            transition: 0.5s;
+        }
+
+        /* Thèmes de couleurs */
+        .card-eleve .icon-box { background: #eff6ff; color: #2563eb; }
+        .card-parent .icon-box { background: #fff7ed; color: var(--ci-orange); }
+        .card-pro .icon-box { background: #f0fdf4; color: var(--ci-green); }
+
+        .profile-card h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .profile-desc {
+            font-size: 1rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        /* Live Tracker Style */
+        .live-stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary);
+            background: rgba(255,255,255,0.5);
+            padding: 8px 16px;
+            border-radius: 100px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        /* CTA - Focus Impact */
+        .action-area {
+            margin-top: 5rem;
+            text-align: center;
+        }
+
+        .btn-main {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1.25rem 4rem;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.3);
+            opacity: 0.3;
+            transform: translateY(0);
+            pointer-events: none;
+        }
+
+        .btn-main.active {
+            opacity: 1;
+            pointer-events: auto;
+            background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+        }
+
+        .btn-main.active:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 4rem;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        footer span { display: flex; align-items: center; gap: 8px; }
+
+        @media (max-width: 768px) {
+            .container { padding: 1.5rem; }
+            .profiles-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="national-bar">
+        <div style="background: var(--ci-orange);"></div>
+        <div style="background: #ffffff;"></div>
+        <div style="background: var(--ci-green);"></div>
+    </div>
+
+    <div class="container">
+        <header class="hero">
+            <div class="badge-gov">
+                <div class="flag-circle"></div>
+                <span>Ministère de l'Éducation Nationale</span>
+            </div>
+            <h1>Façonnons l'école <br><em>ivoirienne</em> de demain.</h1>
+            <p class="sub">Votre profil nous permet de personnaliser les questions et d'orienter les politiques publiques avec précision.</p>
+        </header>
+
+        <div class="profiles-grid">
+            <div class="profile-card card-eleve" data-statut="eleve">
+                <div class="icon-box"><i class="fas fa-graduation-cap"></i></div>
+                <h2>Apprenant</h2>
+                <p class="profile-desc">Élève ou étudiant : parlez-nous de vos conditions d'étude et de vos rêves.</p>
+                <div class="live-stat">
+                    <div class="dot"></div>
+                    <span>{{ participation_data.eleve|default:"1,2k" }} avis</span>
+                </div>
+            </div>
+
+            <div class="profile-card card-parent" data-statut="parent">
+                <div class="icon-box"><i class="fas fa-hand-holding-heart"></i></div>
+                <h2>Parent d'élève</h2>
+                <p class="profile-desc">Votre vision sur l'avenir de vos enfants et la qualité de l'encadrement.</p>
+                <div class="live-stat">
+                    <div class="dot"></div>
+                    <span>{{ participation_data.parent|default:"850" }} avis</span>
+                </div>
+            </div>
+
+            <div class="profile-card card-pro" data-statut="systeme_educatif">
+                <div class="icon-box"><i class="fas fa-chalkboard-user"></i></div>
+                <h2>Corps Éducatif</h2>
+                <p class="profile-desc">Enseignant, personnel administratif ou direction : votre expertise terrain.</p>
+                <div class="live-stat">
+                    <div class="dot"></div>
+                    <span>{{ systeme_educatif_total|default:"420" }} avis</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-area">
+            <button id="accessBtn" class="btn-main">
+                Débuter le questionnaire <i class="fas fa-arrow-right"></i>
+            </button>
+            <p id="infoMsg" style="margin-top: 1.5rem; font-weight: 700; color: var(--accent); height: 20px;"></p>
+        </div>
+
+        <footer>
+            <span><i class="fas fa-fingerprint"></i> Participation anonyme</span>
+            <span><i class="fas fa-shield-check"></i> Standard SSL sécurisé</span>
+            <span><i class="fas fa-calendar-check"></i> Campagne 2026</span>
+        </footer>
+    </div>
+
+    <form method="post" id="profileForm" style="display: none;">
+        {% csrf_token %}
+        <input type="hidden" name="statut" id="selectedStatutInput">
+    </form>
+
+    <script>
+        const cards = document.querySelectorAll('.profile-card');
+        const btn = document.getElementById('accessBtn');
+        const input = document.getElementById('selectedStatutInput');
+        const form = document.getElementById('profileForm');
+        const msg = document.getElementById('infoMsg');
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Haptic feedback (visual)
+                cards.forEach(c => {
+                    c.classList.remove('selected');
+                    c.style.transform = "scale(0.98)";
+                });
+                
+                card.classList.add('selected');
+                card.style.transform = "scale(1.05)";
+                
+                const role = card.querySelector('h2').innerText;
+                input.value = card.dataset.statut;
+                
+                btn.classList.add('active');
+                msg.innerHTML = `<i class="fas fa-check"></i> Continuer en tant que ${role}`;
+
+                // Reset des autres après animation
+                setTimeout(() => {
+                    cards.forEach(c => { if(!c.classList.contains('selected')) c.style.transform = ""; });
+                }, 300);
+            });
+        });
+
+        btn.addEventListener('click', () => {
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Initialisation...';
+            btn.style.width = btn.offsetWidth + "px";
+            setTimeout(() => form.submit(), 600);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Odyssée Cognitive | Questionnaire Éducatif CI</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --civ-orange: #FF8200;
+            --civ-green: #009E49;
+            --primary-glow: rgba(255, 130, 0, 0.15);
+            --glass-bg: rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Fond plus sophistiqué avec rappel subtil CI */
+            background: radial-gradient(circle at top right, rgba(255, 130, 0, 0.05), transparent),
+                        radial-gradient(circle at bottom left, rgba(0, 158, 73, 0.05), transparent),
+                        #f8fafc;
+            min-height: 100vh;
+            color: #0f172a;
+            padding: 2rem 1rem;
+        }
+
+        /* Barre de prestige nationale en haut de l'écran */
+        .national-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            display: flex;
+            z-index: 1000;
+        }
+        .nb-o { background: var(--civ-orange); flex: 1; }
+        .nb-w { background: #fff; flex: 1; }
+        .nb-g { background: var(--civ-green); flex: 1; }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header "Glassmorphism" avec identité CI */
+        .progress-zenith {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 1.5rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03);
+        }
+
+        .badge-glow {
+            background: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #1e293b;
+        }
+
+        .badge-glow i { color: var(--civ-orange); }
+
+        /* Progress Bar revisitée */
+        .progress-bar-bg {
+            height: 8px;
+            background: #f1f5f9;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 1.2rem 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            /* Dégradé Orange -> Vert pour symboliser la progression à travers la CI */
+            background: linear-gradient(90deg, var(--civ-orange), var(--civ-green));
+            border-radius: 20px;
+            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Step Card */
+        .step {
+            background: white;
+            border-radius: 2.5rem;
+            padding: 3rem 2.5rem;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.04);
+            position: relative;
+        }
+
+        .q-num {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--civ-orange);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .question-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.25;
+            margin-bottom: 2rem;
+        }
+
+        /* Options avec interaction avancée */
+        .radio-option {
+            background: #f8fafc;
+            border: 2px solid transparent;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .radio-option:hover {
+            background: white;
+            border-color: #e2e8f0;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+        }
+
+        .selected-option {
+            background: white !important;
+            border-color: var(--civ-orange) !important;
+            box-shadow: 0 15px 30px var(--primary-glow) !important;
+        }
+
+        .custom-radio {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px; /* Design moderne carré arrondi */
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .selected-option .custom-radio {
+            background: var(--civ-orange);
+            border-color: var(--civ-orange);
+            transform: rotate(90deg); /* Petit effet sympa à la sélection */
+        }
+
+        .selected-option .custom-radio::after {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: white;
+            font-size: 0.8rem;
+            transform: rotate(-90deg);
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            padding: 1.2rem 2rem;
+            border-radius: 1.2rem;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+            background: white;
+            color: #475569;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-btn-primary {
+            background: #0f172a;
+            color: white;
+            border: none;
+            padding: 1.2rem 2.5rem;
+        }
+
+        .nav-btn-primary:hover {
+            background: var(--civ-orange);
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px var(--primary-glow);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .custom-textarea {
+            width: 100%;
+            border: 2px solid #f1f5f9;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            font-family: inherit;
+            font-size: 1.1rem;
+            background: #f8fafc;
+            transition: all 0.3s;
+        }
+
+        .custom-textarea:focus {
+            outline: none;
+            background: white;
+            border-color: var(--civ-green);
+            box-shadow: 0 10px 30px rgba(0, 158, 73, 0.1);
+        }
+
+        @media (max-width: 600px) {
+            .step { padding: 2rem 1.5rem; }
+            .question-title { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="national-bar">
+    <div class="nb-o"></div>
+    <div class="nb-w"></div>
+    <div class="nb-g"></div>
+</div>
+
+<div class="container">
+    <div class="progress-zenith">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <div class="badge-glow">
+                <i class="fa-solid fa-location-dot"></i>
+                Plateforme Côte d'Ivoire
+            </div>
+            <div style="font-size: 0.85rem; font-weight: 800; color: #64748b;">
+                <span id="currentStepNum" style="color: var(--civ-orange);">1</span> / <span id="totalStepsNum">0</span>
+            </div>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-fill" id="globalProgressFill"></div>
+        </div>
+        <p style="font-size: 0.7rem; color: #94a3b8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+            Diagnostic en cours : Intelligence Collective CI
+        </p>
+    </div>
+
+    <form method="post" id="wizardForm">
+        {% csrf_token %}
+        <div class="steps-wrapper" id="stepsWrapper">
+            {% for question in questions %}
+                <div class="step step-hidden" data-step-idx="{{ forloop.counter0 }}" data-type="{{ question.type_question }}">
+                    <span class="q-num">Question {{ forloop.counter }}</span>
+                    <h2 class="question-title">{{ question.contenu }}</h2>
+
+                    <div class="options-container">
+                        {% if question.type_question == 'qcm' %}
+                            <div class="options-group">
+                                {% for choix in question.choix.all %}
+                                    <label class="radio-option" data-value="{{ choix.texte }}">
+                                        <span class="custom-radio"></span>
+                                        <span>{{ choix.texte }}</span>
+                                        <input type="radio" name="question_{{ question.id }}" value="{{ choix.texte }}" style="display:none">
+                                    </label>
+                                {% endfor %}
+                            </div>
+                        {% elif question.type_question == 'oui_non' %}
+                            <div class="options-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <label class="radio-option" data-value="oui">
+                                    <span class="custom-radio"></span>
+                                    <span>Oui</span>
+                                    <input type="radio" name="question_{{ question.id }}" value="oui" style="display:none">
+                                </label>
+                                <label class="radio-option" data-value="non">
+                                    <span class="custom-radio"></span>
+                                    <span>Non</span>
+                                    <input type="radio" name="question_{{ question.id }}" value="non" style="display:none">
+                                </label>
+                            </div>
+                        {% elif question.type_question == 'texte' %}
+                            <textarea name="question_{{ question.id }}" class="custom-textarea" rows="5" placeholder="Partagez votre avis d'expert ici..."></textarea>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="nav-buttons">
+            <button type="button" id="prevBtn" class="nav-btn" disabled>
+                <i class="fa-solid fa-chevron-left"></i> Retour
+            </button>
+            <button type="button" id="nextBtn" class="nav-btn nav-btn-primary">
+                Continuer <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="submit-final" id="submitContainer" style="display: none; text-align: center; margin-top: 2rem;">
+            <button type="submit" class="nav-btn nav-btn-primary" style="width: 100%; justify-content: center; background: var(--civ-green);">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Transmettre mes réponses
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Le script reste fonctionnellement le même que le vôtre 
+    // mais avec l'ajout des animations de transition
+    (function() {
+        const steps = Array.from(document.querySelectorAll('.step'));
+        let currentIndex = 0;
+
+        function updateDisplay() {
+            steps.forEach((step, idx) => {
+                step.style.display = idx === currentIndex ? 'block' : 'none';
+                if(idx === currentIndex) step.style.animation = 'floatIn 0.5s ease-out';
+            });
+
+            document.getElementById('currentStepNum').innerText = currentIndex + 1;
+            document.getElementById('totalStepsNum').innerText = steps.length;
+            
+            const progress = ((currentIndex + 1) / steps.length) * 100;
+            document.getElementById('globalProgressFill').style.width = progress + '%';
+
+            document.getElementById('prevBtn').disabled = currentIndex === 0;
+            
+            if (currentIndex === steps.length - 1) {
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('submitContainer').style.display = 'block';
+            } else {
+                document.getElementById('nextBtn').style.display = 'flex';
+                document.getElementById('submitContainer').style.display = 'none';
+            }
+        }
+
+        // Gestion de la sélection visuelle
+        document.querySelectorAll('.radio-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const parent = this.closest('.options-group');
+                parent.querySelectorAll('.radio-option').forEach(opt => opt.classList.remove('selected-option'));
+                this.classList.add('selected-option');
+                this.querySelector('input').checked = true;
+            });
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (currentIndex < steps.length - 1) {
+                currentIndex++;
+                updateDisplay();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateDisplay();
+            }
+        });
+
+        updateDisplay();
+    })();
+</script>
+
+<style>
+    @keyframes floatIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .step-hidden { display: none; }
+</style>
+</body>
+</html>

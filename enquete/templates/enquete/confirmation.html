@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Merci | Odyssée Cognitive CI</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Arrière-plan avec un rappel très léger des couleurs nationales */
+            background: linear-gradient(145deg, #fff5ec 0%, #f3f6fc 50%, #f0fdf4 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #1a2c3e;
+        }
+
+        .confirmation-wrapper {
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .confirmation-card {
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden; /* Pour contenir la bordure */
+        }
+
+        /* La ligne tricolore en haut de la carte */
+        .card-accent {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            display: flex;
+        }
+        .accent-orange { background: #FF8200; flex: 1; }
+        .accent-white { background: #ffffff; flex: 1; }
+        .accent-green { background: #009E49; flex: 1; }
+
+        /* Badge Côte d'Ivoire */
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+
+        .success-badge {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .icon-circle {
+            background: #f0fdf4;
+            width: 80px;
+            height: 80px;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #dcfce7;
+        }
+        
+        .icon-circle i {
+            font-size: 2.5rem;
+            color: #16a34a;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #0f172a;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .thanks-message {
+            background: #f8fafc;
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #f1f5f9;
+            text-align: center;
+        }
+
+        .thanks-message p {
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #475569;
+        }
+
+        .thanks-message strong {
+            color: #1e293b;
+        }
+
+        .btn-primary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            border-radius: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            background: #0f172a;
+            color: white;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: #334155;
+            transform: translateY(-2px);
+        }
+
+        .secure-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        /* Drapeau discret en footer */
+        .flag-mini {
+            display: flex;
+            width: 18px;
+            height: 12px;
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="confirmation-wrapper">
+        <div class="confirmation-card">
+            <div class="card-accent">
+                <div class="accent-orange"></div>
+                <div class="accent-white"></div>
+                <div class="accent-green"></div>
+            </div>
+
+            <div style="text-align: center;">
+                <div class="location-badge">
+                    <i class="fas fa-map-marker-alt" style="color: #ff8200;"></i>
+                    Abidjan, Côte d'Ivoire
+                </div>
+            </div>
+
+            <div class="success-badge">
+                <div class="icon-circle">
+                    <i class="fas fa-check"></i>
+                </div>
+            </div>
+
+            <h1>Merci, Akwaba dans le futur de l'éducation !</h1>
+
+            <div class="thanks-message">
+                <p>Vos réponses ont été enregistrées avec succès sur les serveurs d'<strong>EduSurvey CI</strong>.</p>
+                <p>Votre contribution est essentielle pour bâtir une éducation de qualité en Côte d'Ivoire. Nous vous remercions pour votre temps précieux.</p>
+            </div>
+
+            <a href="{% url 'accueil' %}" class="btn btn-primary">
+                <i class="fas fa-home"></i> Retour au portail
+            </a>
+
+            <div class="secure-footer">
+                <i class="fas fa-shield-alt"></i>
+                <span>Plateforme sécurisée</span>
+                <span style="color: #e2e8f0;">|</span>
+                <div class="flag-mini">
+                    <div class="accent-orange"></div>
+                    <div class="accent-white"></div>
+                    <div class="accent-green"></div>
+                </div>
+                <span>Fait avec ❤️ en CI</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

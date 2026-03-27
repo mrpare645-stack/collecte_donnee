@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSurvey | Analytics Côte d'Ivoire</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --ivory-primary: #1e3a8a; /* Bleu profond */
+            --ivory-accent: #f97316;  /* Orange Ivoirien */
+            --ivory-success: #22c55e; /* Vert Ivoirien */
+            --bg-main: #f8fafc;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #1e293b;
+            letter-spacing: -0.01em;
+        }
+
+        /* Header Styling */
+        .page-header {
+            background: linear-gradient(135deg, var(--ivory-primary) 0%, #3b82f6 100%);
+            padding: 3rem 0 6rem 0;
+            color: white;
+            border-radius: 0 0 2rem 2rem;
+            margin-bottom: -4rem;
+        }
+
+        /* Glass Cards */
+        .kpi-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        .kpi-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #64748b;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-value {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--ivory-primary);
+        }
+
+        /* Tabs Modernization */
+        .nav-pills .nav-link {
+            color: #64748b;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+            margin: 0 0.25rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: var(--ivory-primary);
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(30, 58, 138, 0.3);
+        }
+
+        /* Question Cards */
+        .card-question {
+            border: none;
+            border-radius: 1.5rem;
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .card-question-header {
+            padding: 1.25rem;
+            background: #fff;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .question-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: #0f172a;
+        }
+
+        /* Custom Progress Bars */
+        .progress {
+            height: 10px;
+            background-color: #f1f5f9;
+            border-radius: 10px;
+            overflow: visible;
+        }
+
+        .progress-bar {
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .progress-bar-oui { background: linear-gradient(90deg, #22c55e, #16a34a); }
+        .progress-bar-non { background: linear-gradient(90deg, #ef4444, #dc2626); }
+        .progress-bar-qcm { background: linear-gradient(90deg, var(--ivory-primary), #3b82f6); }
+
+        /* Responses list */
+        .response-item {
+            background: #f8fafc;
+            border-radius: 1rem;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.875rem;
+            border-left: 4px solid var(--ivory-accent);
+        }
+
+        /* Footer */
+        .footer-note {
+            margin-top: 4rem;
+            padding-bottom: 2rem;
+            color: #94a3b8;
+            font-size: 0.8rem;
+        }
+
+        /* Animation */
+        .fade-up {
+            animation: fadeUp 0.5s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<header class="page-header text-center">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+            <div class="text-md-start">
+                <span class="badge bg-white bg-opacity-25 mb-2 px-3 py-2 rounded-pill">Data Analytics Dashboard</span>
+                <h1 class="display-5 fw-800 mb-0">Analyse des Réponses</h1>
+            </div>
+            <a href="{% url 'accueil' %}" class="btn btn-light rounded-pill px-4 fw-600 shadow-sm">
+                <i class="bi bi-house-door me-2"></i>Accueil
+            </a>
+        </div>
+    </div>
+</header>
+
+<div class="container pb-5">
+    <div class="row g-3 mb-5 mt-n4">
+        <div class="col-6 col-md-4">
+            <div class="kpi-card text-center">
+                <span class="kpi-label">Sessions</span>
+                <div class="kpi-value">{{ total_sessions|default:"0" }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4">
+            <div class="kpi-card text-center">
+                <span class="kpi-label">Réponses</span>
+                <div class="kpi-value text-success">{{ total_reponses|default:"0" }}</div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="kpi-card text-center">
+                <span class="kpi-label">Taux de Complétion</span>
+                <div class="kpi-value text-warning">{{ taux_completion|floatformat:1 }}%</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center mb-5 overflow-auto pb-2">
+        <div class="nav nav-pills" id="pills-tab" role="tablist">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#eleve" type="button">
+                <i class="bi bi-mortarboard me-2"></i>Élèves
+            </button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#parent" type="button">
+                <i class="bi bi-people me-2"></i>Parents
+            </button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#systeme_educatif" type="button">
+                <i class="bi bi-building-check me-2"></i>Système
+            </button>
+        </div>
+    </div>
+
+    <div class="tab-content mt-4">
+        {% for statut, questions in questions_par_statut.items %}
+        <div class="tab-pane fade {% if forloop.first %}show active{% endif %}" id="{{ statut }}">
+            
+            <div class="d-flex align-items-center mb-4 px-2">
+                <h2 class="h4 fw-800 mb-0">Rapport : {{ statut|capfirst }}</h2>
+                <div class="ms-auto">
+                    <span class="badge bg-primary rounded-pill px-3">
+                        {% if statut == 'systeme_educatif' %}
+                            {{ systeme_educatif_count|default:'0'|add:enseignant_count|add:directeur_count }}
+                        {% else %}
+                            {% for item in reponses_par_statut %}{% if item.statut_utilisateur == statut %}{{ item.count }}{% endif %}{% endfor %}
+                        {% endif %} participants
+                    </span>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                {% for question in questions %}
+                <div class="col-lg-6 col-xl-4 fade-up">
+                    <div class="card card-question h-100 shadow-sm">
+                        <div class="card-question-header">
+                            <h3 class="question-title mb-0">{{ question.contenu }}</h3>
+                        </div>
+                        
+                        <div class="card-body">
+                            {% if question.type == 'oui_non' %}
+                                <div class="mb-4">
+                                    <div class="d-flex justify-content-between align-items-end mb-2">
+                                        <span class="fw-600 text-success small"><i class="bi bi-check2-circle me-1"></i>Oui</span>
+                                        <span class="h5 mb-0 fw-800">{{ question.stats.oui }}%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar progress-bar-oui" style="width: {{ question.stats.oui }}%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-2">
+                                    <div class="d-flex justify-content-between align-items-end mb-2">
+                                        <span class="fw-600 text-danger small"><i class="bi bi-x-circle me-1"></i>Non</span>
+                                        <span class="h5 mb-0 fw-800">{{ question.stats.non }}%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar progress-bar-non" style="width: {{ question.stats.non }}%"></div>
+                                    </div>
+                                </div>
+
+                            {% elif question.type == 'qcm' %}
+                                {% for choix in question.stats.choix %}
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span class="text-truncate" style="max-width: 70%;">{{ choix.texte }}</span>
+                                        <span class="fw-700">{{ choix.pourcent }}%</span>
+                                    </div>
+                                    <div class="progress" style="height: 6px;">
+                                        <div class="progress-bar progress-bar-qcm" style="width: {{ choix.pourcent }}%"></div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+
+                            {% else %}
+                                <div class="response-container" style="max-height: 200px; overflow-y: auto; padding-right: 5px;">
+                                    {% for rep in question.stats.reponses %}
+                                    <div class="response-item shadow-sm border-0 bg-light">
+                                        {{ rep|truncatechars:120 }}
+                                    </div>
+                                    {% empty %}
+                                    <div class="text-center py-4 text-muted small">
+                                        <i class="bi bi-chat-left-dots d-block h3 mb-2 opacity-25"></i>
+                                        Aucun commentaire
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
+                            <small class="text-muted"><i class="bi bi-graph-up me-1"></i> Base : {{ question.stats.total }} réponses</small>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <footer class="footer-note text-center">
+        <p class="mb-1 fw-700">Analytics Engine v2.0 | Côte d'Ivoire</p>
+        <p><i class="bi bi-calendar-event me-2"></i>Dernière mise à jour le {{ now|date:"d/m/Y à H:i" }}</p>
+    </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
